@@ -1,0 +1,7 @@
+# Build tools and downloads (dev\fetch.ps1), never kept in git.
+.tools/
+third_party/downloads/
+
+# Build output and the files made for a release (dev\package.ps1).
+build/
+dist/
