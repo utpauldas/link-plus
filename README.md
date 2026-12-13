@@ -45,7 +45,8 @@ tempo: if Live's Ableton Link is already on, Live leads.
 
 ## Install
 
-1. Close VirtualDJ.
+1. Get `Link+.dll` from [the latest release](https://github.com/utpauldas/link-plus/releases/latest)
+   on GitHub (or from VirtualDJ's add-ons page, once it is listed there). Close VirtualDJ.
 2. Copy `Link+.dll` into VirtualDJ's `Plugins64\SoundEffect` folder: `Documents\VirtualDJ\Plugins64\SoundEffect`
    (or `%LOCALAPPDATA%\VirtualDJ\Plugins64\SoundEffect` if your VirtualDJ folder is there).
    Keep the file's name: VirtualDJ lists a plugin by its file name, so `Link+.dll` shows as "Link+".
