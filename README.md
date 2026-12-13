@@ -21,8 +21,16 @@ tempo: if Live's Ableton Link is already on, Live leads.
   double of the session's tempo suits the song better, the deck takes that (a 170 session can
   carry an 85 track). A tempo nothing like the song's (more than 1.5 times off) leaves the deck
   alone rather than pitching it into nonsense.
-- **While the deck plays,** Link+ pulls its beat onto the session's beat, a few small nudges a
-  second (at most 40 ms at a time).
+- **While the deck plays,** Link+ keeps its beat on the session's beat the way two locked
+  turntables stay together: it lines the deck up once (when you switch it on, start the deck or
+  move the record), and after that it never moves the song. The deck is held by playing a few
+  parts in a million faster or slower, which the tempo VirtualDJ shows does not give away: the
+  decks and Live read the same tempo. Only an offset you put there yourself (a pitch bend, a
+  touch of the jog) is taken out faster, and shows in the deck's tempo for a moment.
+- **The tempo can be changed from either side.** Ableton Link has no master: change the tempo in
+  Live and the decks follow; move a deck's pitch fader and Live and the other decks follow, all
+  at the same moment and to the same tempo (a tempo set on a deck is rounded to 0.02 BPM).
+  A new song on a deck does not change the session's tempo.
 - **Switch it off** and the deck runs free; **switch it on** again and the deck follows at once.
 - **The sound passes through untouched.** Link+ only sets the deck's tempo and nudges its beat.
 - A track needs a beat grid (VirtualDJ's analysis) to follow; without one the deck is left alone.
@@ -48,7 +56,12 @@ tempo: if Live's Ableton Link is already on, Live leads.
 **To remove it,** close VirtualDJ and delete `Link+.dll` (and `Link+.ini`, its settings) from that folder.
 
 **If the deck does not follow:** Windows Firewall must let VirtualDJ use the local network
-(Ableton Link uses it, even on one computer). Link+ writes what it does to `%TEMP%\linkplus.log`.
+(Ableton Link uses it, even on one computer). Link+ writes what it does to `%TEMP%\linkplus.log`,
+with a line every half minute on how well the beat was held.
+
+**Two computers on one network** that both run an Ableton Link app are in one session together:
+that is how Ableton Link works. If a second computer joins with an older session, the tempo
+becomes that session's.
 
 ## Build it yourself
 
@@ -68,9 +81,10 @@ If Windows says "running scripts is disabled on this system", run each one as
 | Where | What |
 |---|---|
 | `src/linkplus.cpp` | The plugin: one Ableton Link connection, the deck's tempo and beat |
-| `src/tempo_fit.h` | Which tempo a deck should play at (same, half or double) and how far off its beat is |
+| `src/tempo_fit.h` | Which tempo a deck should play at (same, half or double), how far off its beat is, and whether its tempo was moved by hand |
+| `src/beat_keeper.h` | Holding the beat: one line-up, then small tempo bends, never repeated jumps |
 | `src/plugin_info.h` | Its name, description and version, in one place |
-| `tests/unit_tests.cpp` | The tempo maths, and the built plugin: its name, what it says, that it needs no compiler DLL |
+| `tests/unit_tests.cpp` | The tempo maths, the beat keeper on a model deck, and the built plugin: its name, what it says, that it needs no compiler DLL |
 | `tools/linkprobe.cpp` | One Ableton Link peer for trying Link+ by hand: prints peers and tempo, `--set 125` changes the tempo |
 | `dev/` | fetch, build, package |
 
@@ -82,4 +96,4 @@ VirtualDJ 8 plugin SDK headers; see [THIRD-PARTY.md](THIRD-PARTY.md). The source
 [github.com/utpauldas/link-plus](https://github.com/utpauldas/link-plus); each release there also
 has a source zip with the parts of Ableton Link it was built from.
 
-Version 0.1.
+Version 0.2.

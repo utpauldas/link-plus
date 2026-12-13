@@ -13,6 +13,6 @@ constexpr const char* kName = "Link+";
 constexpr const wchar_t* kFileName = L"Link+.dll";
 constexpr const char* kAuthor = "Samz Paul";
 constexpr const char* kDescription = "For use with Ableton Link: the deck follows Live's tempo and beat.";
-constexpr const char* kVersion = "0.1";
+constexpr const char* kVersion = "0.2";
 
 }  // namespace linkplus
